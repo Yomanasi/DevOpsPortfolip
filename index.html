@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manasi Jadhav · DevOps / Cloud Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --ink:#0A1A3F;
+  --orchid:#0B4FE0;
+  --deep:#0A3FB5;
+  --plum:#072C82;
+  --lilac:#DCE6FB;
+  --lilac-2:#EEF3FE;
+  --green:#16A34A;
+  --card:#FFFFFF;
+  --border:#0A1A3F;
+  --shadow:6px 6px 0 rgba(10,26,63,.92);
+  --shadow-sm:4px 4px 0 rgba(10,26,63,.92);
+  --px:'Press Start 2P',monospace;
+  --body:'Space Grotesk',sans-serif;
+  --term:'VT323',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);color:var(--ink);background:var(--bg);
+  overflow-x:hidden;cursor:none;
+  background-image:
+    radial-gradient(rgba(11,79,224,.07) 1px, transparent 1px);
+  background-size:32px 32px;
+}
+@media (pointer:coarse){body{cursor:auto}}
+::selection{background:var(--orchid);color:#fff}
+
+/* ---------- custom cursor ---------- */
+#cursor,#cursorGear{position:fixed;top:0;left:0;pointer-events:none;z-index:9999}
+#cursor{display:none}
+#cursorGear{width:46px;height:46px;transform:translate(-3px,-2px);transition:transform .18s ease}
+#cursorGear svg{width:100%;height:100%;display:block;filter:drop-shadow(2px 3px 0 rgba(10,26,63,.25))}
+body.hovering #cursorGear{transform:translate(-3px,-2px) scale(1.35)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (pointer:coarse){#cursor,#cursorGear{display:none}}
+
+/* ---------- window chrome ---------- */
+.window{
+  background:var(--card);border:3px solid var(--border);border-radius:14px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.titlebar{
+  display:flex;align-items:center;gap:10px;padding:10px 16px;
+  border-bottom:3px solid var(--border);
+  background:linear-gradient(180deg,var(--lilac-2),var(--lilac));
+}
+.dots{display:flex;gap:7px}
+.dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--border)}
+.dot.r{background:#FF5F57}.dot.y{background:#FEBC2E}.dot.g{background:#28C840}
+.titlebar .tl{font-family:var(--px);font-size:10px;letter-spacing:1px;margin:0 auto;color:var(--plum)}
+.titlebar .crown{font-size:14px}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:90px 0}
+.eyebrow{font-family:var(--px);font-size:11px;color:var(--orchid);letter-spacing:2px;display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow::before{content:"";width:34px;height:3px;background:var(--orchid)}
+h2{font-size:clamp(30px,4.5vw,46px);font-weight:700;letter-spacing:-.5px;margin-bottom:14px}
+.sub{font-size:17px;color:#5e4a7d;max-width:640px;line-height:1.6}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
+  border-bottom:3px solid var(--border);
+}
+.navin{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--px);font-size:12px;color:var(--ink);text-decoration:none}
+.logo span{color:var(--orchid)}
+.nl{display:flex;gap:26px}
+.nl a{font-family:var(--px);font-size:9px;color:var(--ink);text-decoration:none;padding:6px 2px;position:relative}
+.nl a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--orchid);transition:width .25s}
+.nl a:hover::after{width:100%}
+@media(max-width:720px){.nl{display:none}}
+
+/* ---------- hero ---------- */
+#hero{padding:150px 0 80px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
+.hero-card{padding:0}
+.hero-body{padding:34px 34px 38px}
+.term{font-family:var(--term);font-size:21px;color:var(--deep);margin-bottom:14px;min-height:26px}
+.term .c{display:inline-block;width:10px;height:20px;background:var(--orchid);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{font-size:clamp(40px,5.5vw,62px);line-height:1.04;letter-spacing:-1.5px;margin-bottom:10px}
+h1 .hl{color:var(--orchid);position:relative;display:inline-block}
+h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:12px;background:var(--lilac);z-index:-1}
+.role{font-family:var(--px);font-size:11px;color:var(--plum);line-height:2;margin:14px 0 22px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+.tag{
+  font-family:var(--px);font-size:8px;padding:8px 12px;background:var(--lilac-2);
+  border:2px solid var(--border);border-radius:8px;transition:transform .15s,box-shadow .15s,background .15s;
+  color:var(--ink);text-decoration:none;display:inline-block;
+}
+.tag:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--border);background:#fff}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  font-family:var(--px);font-size:10px;text-decoration:none;color:var(--ink);
+  padding:15px 22px;border:3px solid var(--border);border-radius:10px;background:#fff;
+  box-shadow:var(--shadow-sm);transition:transform .15s,box-shadow .15s;display:inline-block;
+}
+.btn.primary{background:var(--orchid);color:#fff}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--border)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--border)}
+
+/* floating doodads */
+.float{position:absolute;font-size:30px;opacity:.85;animation:bob 4s ease-in-out infinite;pointer-events:none}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(5deg)}}
+
+/* ---------- infinity loop ---------- */
+.loop-card .titlebar .tl{font-size:9px}
+.loop-stage-wrap{padding:18px 14px 8px;background:#fff}
+#loopSVG{width:100%;height:auto;display:block}
+.stage-label{font-family:var(--px);font-size:9.5px;fill:var(--plum);text-anchor:middle;transition:fill .3s}
+.stage-tool{font-family:var(--term);font-size:15px;fill:#8a6fae;text-anchor:middle}
+.stage-node{fill:#fff;stroke:var(--border);stroke-width:2.5;transition:fill .3s}
+.stage.active .stage-node{fill:var(--orchid)}
+.stage.active .stage-label{fill:var(--orchid)}
+.loop-legend{display:flex;justify-content:space-between;padding:12px 22px 18px;font-family:var(--term);font-size:17px;color:var(--deep)}
+.loop-legend b{color:var(--green)}
+
+/* ---------- pipeline / experience ---------- */
+.pipe-status{display:flex;gap:14px;align-items:center;font-family:var(--term);font-size:19px;color:var(--deep);margin-bottom:26px}
+.pipe-status .ok{color:var(--green)}
+.run{margin-bottom:34px}
+.run-head{padding:22px 28px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;border-bottom:3px dashed var(--lilac)}
+.run-head h3{font-size:22px;font-weight:700}
+.run-head .co{color:var(--orchid)}
+.run-head .when{font-family:var(--px);font-size:8px;color:#7a649b;margin-left:auto}
+.run-body{padding:24px 28px 28px}
+.stages{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin-bottom:22px}
+.snode{display:flex;align-items:center}
+.scircle{
+  width:46px;height:46px;border-radius:50%;border:3px solid var(--border);
+  background:#fff;display:grid;place-items:center;font-size:18px;
+  transition:background .4s,transform .3s;position:relative;flex:none;
+}
+.scircle .ic{font-family:var(--px);font-size:13px;color:var(--plum);transition:opacity .3s}
+.scircle .check{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;color:#fff;opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}
+.snode.done .scircle{background:var(--green)}
+.snode.done .scircle .ic{opacity:0}
+.snode.done .scircle .check{opacity:1;transform:scale(1)}
+.snode:hover .scircle{transform:translateY(-4px)}
+.sname{font-family:var(--px);font-size:7.5px;text-align:center;margin-top:8px;color:var(--plum)}
+.scol{display:flex;flex-direction:column;align-items:center;width:74px}
+.sline{height:4px;width:34px;background:var(--lilac);position:relative;overflow:hidden;flex:none;margin-bottom:22px}
+.sline::after{content:"";position:absolute;inset:0;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.snode.done + .sline::after{transform:scaleX(1)}
+@media(max-width:760px){.scol{width:60px}.sline{width:14px}}
+.run ul{list-style:none;display:grid;gap:10px}
+.run li{padding-left:26px;position:relative;line-height:1.55;color:#43306a;font-size:15.5px}
+.run li::before{content:"▸";position:absolute;left:4px;color:var(--orchid);font-weight:700}
+.env{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.env .tag{font-size:7.5px}
+
+/* ---------- skills ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px}
+.skill-card{transition:transform .2s,box-shadow .2s}
+.skill-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 rgba(10,26,63,.92)}
+.skill-body{padding:20px 22px 24px}
+.skill-body .ic{font-size:26px;margin-bottom:6px;display:inline-block;animation:bob 5s ease-in-out infinite}
+.skill-body h4{font-family:var(--px);font-size:10px;margin:0 0 14px;color:var(--plum);line-height:1.7}
+.bars{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- education ---------- */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:760px){.edu-grid{grid-template-columns:1fr}}
+.edu-body{padding:24px 26px}
+.edu-body h4{font-size:19px;margin-bottom:6px}
+.edu-body .deg{color:var(--orchid);font-weight:600;margin-bottom:8px}
+.edu-body .meta{font-family:var(--term);font-size:18px;color:#7a649b}
+
+/* ---------- contact ---------- */
+#contact .window{max-width:760px;margin:0 auto}
+.term-body{padding:28px;background:#061634;border-radius:0 0 11px 11px}
+.term-body pre{font-family:var(--term);font-size:20px;color:#CFE0FF;line-height:1.7;white-space:pre-wrap}
+.term-body a{color:#6FE0A0;text-decoration:none}
+.term-body a:hover{text-decoration:underline}
+.term-body .p{color:#5B8DEF}
+footer{padding:30px 0 40px;text-align:center;font-family:var(--px);font-size:8px;color:#7a649b;line-height:2}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  body{cursor:auto}#cursor,#cursorGear{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="cursorGear">
+  <svg viewBox="0 0 24 24" fill="none"><path d="M5 3l14 8.5-6 1.2 3.2 6.3-2.6 1.3L10.4 14 5 18.5V3Z" fill="#0B4FE0" stroke="#0A1A3F" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="#hero">manasi<span>.dev</span></a>
+    <div class="nl">
+      <a href="#pipeline">PIPELINE</a>
+      <a href="#skills">TOOLBOX</a>
+      <a href="#edu">EDUCATION</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="window hero-card rv in">
+        <div class="titlebar">
+          <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <span class="tl">WWW.ABOUT.ME</span>
+          
+        </div>
+        <div class="hero-body">
+          <div class="term">manasi@devops:~$ <span id="typed"></span><span class="c"></span></div>
+          <h1>MANASI<br><span class="hl">JADHAV</span></h1>
+          <p class="role">DEVOPS / SRE / CLOUD ENGINEER<br>AWS · CI/CD · KUBERNETES · TERRAFORM</p>
+          <div class="hero-tags">
+            <span class="tag">PUNE, IN</span>
+            <a class="tag" href="tel:+918485835335">+91 84858 35335</a>
+            <a class="tag" href="mailto:pjadhav.manasi@gmail.com">EMAIL</a>
+            <a class="tag" href="https://www.linkedin.com/in/manaasijadhav" target="_blank" rel="noopener">LINKEDIN</a>
+          </div>
+          <div class="cta-row">
+            <a class="btn primary" href="https://www.linkedin.com/messaging/compose/?recipient=manaasijadhav&body=Hey%20Manasi!%20I%20came%20across%20your%20profile%20and%20would%20like%20to%20get%20in%20contact%20with%20you!" target="_blank" rel="noopener">MESSAGE ON LINKEDIN ▶</a>
+            <a class="btn" href="mailto:pjadhav.manasi@gmail.com?subject=Opportunity%20for%20you&body=Hey%20Manasi!%20I%20came%20across%20your%20profile%20and%20would%20like%20to%20get%20in%20contact%20with%20you!">SAY HELLO</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- DevOps infinity loop -->
+      <div class="window loop-card rv in">
+        <div class="titlebar">
+          <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <span class="tl">DEVOPS_LOOP.SVG — RUNNING</span>
+        </div>
+        <div class="loop-stage-wrap">
+          <svg id="loopSVG" viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#5B8DEF"/><stop offset="1" stop-color="#0A3FB5"/>
+              </linearGradient>
+            </defs>
+            <!-- infinity track -->
+            <path id="track" d="M260,150 C260,70 130,70 130,150 C130,230 260,230 260,150 C260,70 390,70 390,150 C390,230 260,230 260,150"
+              fill="none" stroke="var(--lilac)" stroke-width="26" stroke-linecap="round"/>
+            <path d="M260,150 C260,70 130,70 130,150 C130,230 260,230 260,150 C260,70 390,70 390,150 C390,230 260,230 260,150"
+              fill="none" stroke="url(#lg)" stroke-width="26" stroke-linecap="round" stroke-dasharray="60 940" opacity=".9">
+              <animate attributeName="stroke-dashoffset" from="1000" to="0" dur="12s" repeatCount="indefinite"/>
+            </path>
+            <!-- traveling pulse -->
+            <circle r="11" fill="#fff" stroke="#0A1A3F" stroke-width="3">
+              <animateMotion dur="12s" repeatCount="indefinite" rotate="auto"
+                path="M260,150 C260,70 130,70 130,150 C130,230 260,230 260,150 C260,70 390,70 390,150 C390,230 260,230 260,150"/>
+            </circle>
+            <circle r="4.5" fill="var(--orchid)">
+              <animateMotion dur="12s" repeatCount="indefinite"
+                path="M260,150 C260,70 130,70 130,150 C130,230 260,230 260,150 C260,70 390,70 390,150 C390,230 260,230 260,150"/>
+            </circle>
+
+            <!-- stages: order matches travel direction -->
+            <g class="stage" data-i="0"><circle class="stage-node" cx="195" cy="88" r="7"/><text class="stage-label" x="195" y="62">PLAN</text><text class="stage-tool" x="195" y="46">JIRA</text></g>
+            <g class="stage" data-i="1"><circle class="stage-node" cx="130" cy="150" r="7"/><text class="stage-label" x="78" y="146">CODE</text><text class="stage-tool" x="78" y="164">Git</text></g>
+            <g class="stage" data-i="2"><circle class="stage-node" cx="195" cy="212" r="7"/><text class="stage-label" x="190" y="250">BUILD</text><text class="stage-tool" x="190" y="268">Jenkins</text></g>
+            <g class="stage" data-i="3"><circle class="stage-node" cx="325" cy="88" r="7"/><text class="stage-label" x="328" y="62">TEST</text><text class="stage-tool" x="328" y="46">Actions</text></g>
+            <g class="stage" data-i="4"><circle class="stage-node" cx="390" cy="150" r="7"/><text class="stage-label" x="448" y="146">DEPLOY</text><text class="stage-tool" x="448" y="164">K8s · Docker</text></g>
+            <g class="stage" data-i="5"><circle class="stage-node" cx="325" cy="212" r="7"/><text class="stage-label" x="332" y="250">MONITOR</text><text class="stage-tool" x="332" y="268">Grafana</text></g>
+          </svg>
+        </div>
+        <div class="loop-legend"><span>status: <b>● all systems green</b></span><span>uptime: ∞</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PIPELINE ================= -->
+<section id="pipeline">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">CI/CD — EXPERIENCE</div>
+      <h2>Every role, shipped like a pipeline.</h2>
+      <p class="sub">Hands-on cloud and DevOps experience building scalable AWS architectures, automating delivery, and running production monitoring. Each stage flips green on scroll — the way a healthy deployment should.</p>
+      <div class="pipe-status" style="margin-top:18px">$ git log --career <span class="ok">✓ 2 runs passed</span></div>
+    </div>
+
+    <!-- Run 1: most recent -->
+    <div class="window run rv">
+      <div class="run-head">
+        <h3>Cloud Intelligence Architect <span class="co">@ Michelngelo LLP</span></h3>
+        <span class="when">JUN 2025 — PRESENT · PUNE · ON-SITE</span>
+      </div>
+      <div class="run-body">
+        <div class="stages" data-pipeline>
+          <div class="scol"><div class="snode"><div class="scircle"><span class="ic">1</span><span class="check">✓</span></div></div><div class="sname">PLAN</div></div>
+          <div class="sline"></div>
+          <div class="scol"><div class="snode"><div class="scircle"><span class="ic">2</span><span class="check">✓</span></div></div><div class="sname">CODE</div></div>
+          <div class="sline"></div>
+          <div class="scol"><div class="snode"><div class="scircle"><span class="ic">3</span><span class="check">✓</span></div></div><div class="sname">BUILD</div></div>
+          <div class="sline"></div>
+          <div class="scol"><div class="snode"><div class="scircle"><span class="ic">4</span><span class="check">✓</span></div></div><div class="sname">TEST</div></div>
+          <div class="sline"></div>
+          <div class="scol"><div class="snode"><div class="scircle"><span class="ic">5</span><span class="check">✓</span></div></div><div class="sname">DEPLOY</div></div>
+          <div class="sline"></div>
+          <div class="scol"><div class="snode"><div class="scircle"><span class="ic">6</span><span class="check">✓</span></div></div><div class="sname">MONITOR</div></div>
+        </div>
+        <ul>
+          <li>Designed scalable, fault-tolerant AWS architectures using EC2, VPC, S3, Route53, IAM, RDS, CloudWatch, EBS, and Load Balancers.</li>
+          <li>Provisioned and managed cloud infrastructure as code with Terraform, automating setup and improving consistency.</li>
+          <li>Built CI/CD pipelines in Jenkins integrated with Git repositories to automate build, test, and deployment.</li>
+          <li>Ran container orchestration on Kubernetes — managing pods, deployments, replica sets, namespaces, and services.</li>
+          <li>Implemented observability with Datadog and CloudWatch for real-time monitoring, alerting, and performance tracking; secured access with IAM roles and policies.</li>
+        </ul>
+        <div class="env">
+          <span class="tag">AWS</span><span class="tag">TERRAFORM</span><span class="tag">DOCKER</span><span class="tag">KUBERNETES</span><span class="tag">JENKINS</span><span class="tag">GIT</span><span class="tag">DATADOG</span><span class="tag">NGINX</span><span class="tag">MAVEN</span><span class="tag">LINUX</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Run 2: earlier -->
+    <div class="window run rv">
+      <div class="run-head">
+        <h3>DevOps Engineer <span class="co">@ Hisan Labs Pvt. Ltd.</span></h3>
+        <span class="when">SEP 2024 — MAY 2025 · PUNE · ON-SITE</span>
+      </div>
+      <div class="run-body">
+        <div class="stages" data-pipeline>
+          <div class="scol"><div class="snode"><div class="scircle"><span class="ic">1</span><span class="check">✓</span></div></div><div class="sname">PLAN</div></div>
+          <div class="sline"></div>
+          <div class="scol"><div class="snode"><div class="scircle"><span class="ic">2</span><span class="check">✓</span></div></div><div class="sname">CODE</div></div>
+          <div class="sline"></div>
+          <div class="scol"><div class="snode"><div class="scircle"><span class="ic">3</span><span class="check">✓</span></div></div><div class="sname">BUILD</div></div>
+          <div class="sline"></div>
+          <div class="scol"><div class="snode"><div class="scircle"><span class="ic">4</span><span class="check">✓</span></div></div><div class="sname">TEST</div></div>
+          <div class="sline"></div>
+          <div class="scol"><div class="snode"><div class="scircle"><span class="ic">5</span><span class="check">✓</span></div></div><div class="sname">DEPLOY</div></div>
+          <div class="sline"></div>
+          <div class="scol"><div class="snode"><div class="scircle"><span class="ic">6</span><span class="check">✓</span></div></div><div class="sname">MONITOR</div></div>
+        </div>
+        <ul>
+          <li>Worked across AWS cloud services — EC2, VPC, S3, Route53, IAM, RDS, CloudWatch, EBS, and Load Balancers — to build reliable infrastructure.</li>
+          <li>Automated infrastructure provisioning and configuration with Terraform and Python/Bash scripting to cut manual effort.</li>
+          <li>Implemented Jenkins CI/CD pipelines to speed up build, test, and deployment with greater reliability.</li>
+          <li>Managed S3 buckets for secure storage, static hosting, and lifecycle cost optimization; configured EBS volumes and snapshots for persistent storage and backup.</li>
+          <li>Handled version control with Git and GitHub — branching, merging, pull requests, and release management; basic exposure to GCP and Azure.</li>
+        </ul>
+        <div class="env">
+          <span class="tag">AWS</span><span class="tag">TERRAFORM</span><span class="tag">DOCKER</span><span class="tag">KUBERNETES</span><span class="tag">JENKINS</span><span class="tag">GIT</span><span class="tag">DATADOG</span><span class="tag">PYTHON</span><span class="tag">BASH</span><span class="tag">LINUX</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">TOOLBOX.EXE</div>
+      <h2>The stack I deploy with.</h2>
+    </div>
+    <div class="skill-grid" style="margin-top:34px">
+      <div class="window skill-card rv"><div class="titlebar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div></div>
+        <div class="skill-body"><h4>CLOUD PLATFORMS</h4>
+          <div class="bars"><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">RDS</span><span class="tag">IAM</span><span class="tag">LAMBDA</span><span class="tag">VPC</span><span class="tag">ROUTE53</span><span class="tag">AZURE</span><span class="tag">GCP</span></div>
+        </div>
+      </div>
+      <div class="window skill-card rv"><div class="titlebar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div></div>
+        <div class="skill-body"><h4>INFRA AS CODE</h4>
+          <div class="bars"><span class="tag">TERRAFORM</span><span class="tag">CLOUDFORMATION</span><span class="tag">AWS CLI</span></div>
+        </div>
+      </div>
+      <div class="window skill-card rv"><div class="titlebar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div></div>
+        <div class="skill-body"><h4>CI/CD & DEVOPS</h4>
+          <div class="bars"><span class="tag">JENKINS</span><span class="tag">GITHUB ACTIONS</span><span class="tag">MAVEN</span></div>
+        </div>
+      </div>
+      <div class="window skill-card rv"><div class="titlebar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div></div>
+        <div class="skill-body"><h4>CONTAINERS & ORCHESTRATION</h4>
+          <div class="bars"><span class="tag">DOCKER</span><span class="tag">COMPOSE</span><span class="tag">KUBERNETES</span></div>
+        </div>
+      </div>
+      <div class="window skill-card rv"><div class="titlebar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div></div>
+        <div class="skill-body"><h4>MONITORING</h4>
+          <div class="bars"><span class="tag">CLOUDWATCH</span><span class="tag">PROMETHEUS</span><span class="tag">GRAFANA</span><span class="tag">DATADOG</span></div>
+        </div>
+      </div>
+      <div class="window skill-card rv"><div class="titlebar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div></div>
+        <div class="skill-body"><h4>SCRIPTING & OS</h4>
+          <div class="bars"><span class="tag">BASH</span><span class="tag">SHELL</span><span class="tag">YAML</span><span class="tag">UBUNTU</span><span class="tag">CENTOS</span><span class="tag">WINDOWS</span></div>
+        </div>
+      </div>
+      <div class="window skill-card rv"><div class="titlebar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div></div>
+        <div class="skill-body"><h4>DATABASES & VERSION CONTROL</h4>
+          <div class="bars"><span class="tag">MYSQL</span><span class="tag">MS SQL</span><span class="tag">MONGODB</span><span class="tag">GIT</span><span class="tag">GITHUB</span><span class="tag">BITBUCKET</span></div>
+        </div>
+      </div>
+      <div class="window skill-card rv"><div class="titlebar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div></div>
+        <div class="skill-body"><h4>PROJECT MANAGEMENT</h4>
+          <div class="bars"><span class="tag">JIRA</span><span class="tag">CONFLUENCE</span><span class="tag">AGILE / SCRUM</span><span class="tag">WATERFALL</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section id="edu">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">EDUCATION.LOG</div>
+      <h2>Always upgrading the base image.</h2>
+    </div>
+    <div class="edu-grid" style="margin-top:34px">
+      <div class="window rv"><div class="titlebar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><span class="tl">CURRENT</span></div>
+        <div class="edu-body">
+          <h4>Indian Institute of Technology, Patna</h4>
+          <p class="deg">M.Tech — Advanced Cloud Computing</p>
+          <p class="meta">Jan 2026 → present</p>
+        </div>
+      </div>
+      <div class="window rv"><div class="titlebar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><span class="tl">COMPLETED ✓</span></div>
+        <div class="edu-body">
+          <h4>State University of New York, Plattsburgh</h4>
+          <p class="deg">B.Sc. Computer Science · Minor: Web Design & Programming</p>
+          <p class="meta">Sep 2019 → Dec 2022 · Major GPA 3.40 · Minor GPA 3.67</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="rv" style="text-align:center">
+      <div class="eyebrow" style="justify-content:center">DEPLOY A MESSAGE</div>
+      <h2>Let's ship something together.</h2>
+    </div>
+    <div class="window rv" style="margin-top:30px">
+      <div class="titlebar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><span class="tl">CONTACT.SH</span></div>
+      <div class="term-body">
+<pre>$ <span class="p">curl</span> manasi --contact
+{
+  "email"   : <a href="mailto:pjadhav.manasi@gmail.com">"pjadhav.manasi@gmail.com"</a>,
+  "phone"   : <a href="tel:+918485835335">"+91 84858 35335"</a>,
+  "linkedin": <a href="https://www.linkedin.com/in/manaasijadhav" target="_blank" rel="noopener">"linkedin.com/in/manaasijadhav"</a>,
+  "location": "Pune, India",
+  "status"  : "open to DevOps / SRE / Cloud roles"
+}
+
+$ <span class="p">message</span> --on linkedin
+<a href="https://www.linkedin.com/messaging/compose/?recipient=manaasijadhav&body=Hey%20Manasi!%20I%20came%20across%20your%20profile%20and%20would%20like%20to%20get%20in%20contact%20with%20you!" target="_blank" rel="noopener">→ Send Manasi a message ↗</a></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>BUILT BY MANASI JADHAV<br>PLAN → CODE → BUILD → TEST → DEPLOY → MONITOR → ∞</footer>
+
+<script>
+/* ---- custom arrow cursor ---- */
+const gear=document.getElementById('cursorGear');
+let gx=0,gy=0,tx=0,ty=0;
+window.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;});
+(function lerp(){
+  gx+=(tx-gx)*.28;gy+=(ty-gy)*.28;
+  gear.style.left=gx+'px';gear.style.top=gy+'px';
+  requestAnimationFrame(lerp);
+})();
+document.querySelectorAll('a,.btn,.tag,.scircle,.skill-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+/* ---- typed terminal ---- */
+const phrases=['whoami','deploy --prod','kubectl get pods','terraform apply'];
+const typedEl=document.getElementById('typed');
+let pi=0,ci=0,del=false;
+(function type(){
+  const p=phrases[pi];
+  typedEl.textContent=p.slice(0,ci);
+  if(!del){ci++;if(ci>p.length){del=true;setTimeout(type,1600);return}}
+  else{ci--;if(ci===0){del=false;pi=(pi+1)%phrases.length}}
+  setTimeout(type,del?40:95);
+})();
+
+/* ---- scroll reveal ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---- pipeline stages flip green sequentially when visible ---- */
+const pio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  pio.unobserve(e.target);
+  const nodes=e.target.querySelectorAll('.snode');
+  nodes.forEach((n,i)=>setTimeout(()=>n.classList.add('done'),350+i*420));
+}),{threshold:.4});
+document.querySelectorAll('[data-pipeline]').forEach(p=>pio.observe(p));
+
+/* ---- DevOps loop: light stages in sync with the 12s travel ---- */
+const stages=document.querySelectorAll('#loopSVG .stage');
+const order=[0,1,2,3,4,5]; // PLAN, CODE, BUILD, TEST, DEPLOY, MONITOR along the path
+let start=performance.now();
+(function loopSync(){
+  const t=((performance.now()-start)/12000)%1; // 0..1 over 12s
+  /* path passes: PLAN ~.06, CODE ~.21, BUILD ~.37, TEST ~.56, DEPLOY ~.71, MONITOR ~.87 */
+  const marks=[.06,.21,.37,.56,.71,.87];
+  let active=-1;
+  marks.forEach((m,i)=>{const d=Math.abs(t-m);if(d<.07||Math.abs(t-m-1)<.07||Math.abs(t-m+1)<.07)active=i});
+  stages.forEach((s,i)=>s.classList.toggle('active',i===active));
+  requestAnimationFrame(loopSync);
+})();
+</script>
+</body>
+</html>
