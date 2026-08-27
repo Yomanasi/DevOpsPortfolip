@@ -102,6 +102,17 @@ h1{font-size:clamp(40px,5.5vw,62px);line-height:1.04;letter-spacing:-1.5px;margi
 h1 .hl{color:var(--orchid);position:relative;display:inline-block}
 h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:12px;background:var(--lilac);z-index:-1}
 .role{font-family:var(--px);font-size:11px;color:var(--plum);line-height:2;margin:14px 0 22px}
+.role-rotate{height:1.4em;overflow:hidden;display:inline-block;vertical-align:bottom}
+.role-rotate .role-track{display:flex;flex-direction:column;animation:roleSlide 12s ease infinite}
+.role-rotate .role-track span{height:1.4em;display:flex;align-items:center;white-space:nowrap}
+@keyframes roleSlide{
+  0%,14%{transform:translateY(0)}
+  20%,34%{transform:translateY(-16.667%)}
+  40%,54%{transform:translateY(-33.333%)}
+  60%,74%{transform:translateY(-50%)}
+  80%,94%{transform:translateY(-66.667%)}
+  100%{transform:translateY(-83.333%)}
+}
 .hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
 .tag{
   font-family:var(--px);font-size:8px;padding:8px 12px;background:var(--lilac-2);
@@ -247,7 +258,7 @@ footer{padding:30px 0 40px;text-align:center;font-family:var(--px);font-size:8px
         <div class="hero-body">
           <div class="term">manasi@devops:~$ <span id="typed"></span><span class="c"></span></div>
           <h1>MANASI<br><span class="hl">JADHAV</span></h1>
-          <p class="role">DEVOPS / SRE / CLOUD ENGINEER<br>AWS · CI/CD · KUBERNETES · TERRAFORM</p>
+          <p class="role"><span class="role-rotate"><span class="role-track"><span>DEVOPS ENGINEER</span><span>SRE</span><span>CLOUD ENGINEER</span><span>PLATFORM ENGINEER</span><span>INFRASTRUCTURE ENGINEER</span><span>DEVOPS ENGINEER</span></span></span><br>AWS · CI/CD · KUBERNETES · TERRAFORM</p>
           <div class="hero-tags">
             <span class="tag">PUNE, IN</span>
             <a class="tag" href="tel:+918485835335">+91 84858 35335</a>
